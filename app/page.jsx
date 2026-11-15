@@ -108,7 +108,7 @@ export default function HomePage() {
       id: "q8",
       text: "What makes technical leadership effective?",
       description: "Debugging CPython and Redis internals, Ivy Bridge sockets cache boundaries, and optimizing loops.",
-      projectIds: ["proj-solar-optimization"],
+      projectIds: ["proj-solar-optimization", "proj-morphogenesis"],
       articleIds: ["write-low-level-systems-debugging", "write-systems-optimization-playbook"]
     },
     {

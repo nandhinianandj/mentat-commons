@@ -74,7 +74,8 @@ export default function PortfolioPage() {
     "proj-smart-waste": ["write-alignment-ai-agents-future-of-swe", "write-exploring-the-chestxray14-dataset-problems", "write-shotdetect-logic"],
     "proj-solar-optimization": ["write-low-level-systems-debugging", "write-systems-optimization-playbook"],
     "proj-decision-labs": ["write-efficiency-vs-effectiveness", "write-effects-of-vipassana", "write-leakcraft"],
-    "proj-social-animals": ["write-interlude-interconnected-jugalbandhi", "write-interlude-trust-mewe", "write-one-road-maybe-two"]
+    "proj-social-animals": ["write-interlude-interconnected-jugalbandhi", "write-interlude-trust-mewe", "write-one-road-maybe-two"],
+    "proj-morphogenesis": ["write-systems-optimization-playbook", "write-low-level-systems-debugging", "write-antifragile-notes-and-review"]
   };
 
   const getArticleTitle = (id) => {

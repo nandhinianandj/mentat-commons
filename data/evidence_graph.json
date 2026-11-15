@@ -7564,6 +7564,12 @@
       "label": "Social Animals (HumanZoo)",
       "type": "Project",
       "articles": []
+    },
+    {
+      "id": "proj-morphogenesis",
+      "label": "Morphogenesis (10¹⁸x Fractal & Aperiodic Deep Zoom)",
+      "type": "Project",
+      "articles": []
     }
   ],
   "edges": [
@@ -28576,6 +28582,36 @@
     {
       "source": "proj-social-animals",
       "target": "write-interlude-interconnected-jugalbandhi",
+      "relation": "references",
+      "articles": []
+    },
+    {
+      "source": "proj-morphogenesis",
+      "target": "technology_webassembly",
+      "relation": "related_to",
+      "articles": []
+    },
+    {
+      "source": "proj-morphogenesis",
+      "target": "technology_rust",
+      "relation": "related_to",
+      "articles": []
+    },
+    {
+      "source": "proj-morphogenesis",
+      "target": "concept_complexity",
+      "relation": "explores",
+      "articles": []
+    },
+    {
+      "source": "proj-morphogenesis",
+      "target": "write-systems-optimization-playbook",
+      "relation": "references",
+      "articles": []
+    },
+    {
+      "source": "proj-morphogenesis",
+      "target": "write-low-level-systems-debugging",
       "relation": "references",
       "articles": []
     }

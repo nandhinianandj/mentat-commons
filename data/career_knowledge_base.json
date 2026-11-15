@@ -496,6 +496,71 @@
         "axis-ii",
         "axis-iii"
       ]
+    },
+    {
+      "id": "proj-morphogenesis",
+      "title": "Morphogenesis (10¹⁸x Fractal & Aperiodic Deep Zoom)",
+      "organization": "Mentat Commons",
+      "problem": "Visualizing continuous transitions between exact self-similar recursion (2D/3D fractals), non-periodic long-range mathematical order (Einstein Hat monotile aperiodic tilings), and natural statistical morphogenesis (coastline bathymetry, crowd dispersal, and biological branching) across 18 orders of magnitude at 60 FPS in-browser without floating-point precision collapse or visual stutter.",
+      "context": "An interactive deep-zoom mathematical laboratory and WebGL exploration engine developed under Mentat Commons to investigate generative order, fractal boundaries, and morphological complexity across spatial scales, deployed globally as a production containerized service on Fly.io.",
+      "solution": "Engineered a high-performance WebGL 2.0 / GLSL raymarching engine executing multi-scale Signed Distance Functions (SDFs), dynamic graph-directed iterated function systems (IFS), and fractional Brownian motion (fBm) noise shaders. Features continuous multi-scale camera navigation, procedural palette archetypes, automated cinematic drift, and a complete Dockerized zero-dependency Node.js production deployment bundle.",
+      "architecture": "WebGL 2.0 fragment shaders performing raymarching of 3D folded Sierpinski tetrahedra, Menger sponges, and power-N Mandelbulbs, seamlessly bridging into 2D/3D extruded Einstein Hat aperiodic monotiles with H7/H8 graph-directed IFS substitutions, and transitioning into fractional Brownian motion (fBm) natural terrain and branching biological structures. Packaged as a standalone container running on Fly.io edge machines with automated lifecycle scaling.",
+      "decisions": "Selected pure GLSL procedural raymarching and analytic SDFs over heavy 3D mesh assets to achieve instantaneous zero-download asset streaming and infinite procedural detail across 10¹⁸ orders of magnitude. Implemented logarithmic depth normalization and spatial coordinate folding to circumvent standard 32-bit floating-point precision jitter at extreme zoom scales.",
+      "tradeoffs": "Pure procedural shader computation demands sustained GPU power compared to static tile rendering, but eliminates all static geometry asset downloads, enables infinite non-repeating procedural generation, and runs smoothly across modern mobile and desktop browsers.",
+      "technologies": [
+        "WebGL 2.0",
+        "GLSL Shaders",
+        "Raymarching & SDFs",
+        "Docker",
+        "Node.js",
+        "Fly.io",
+        "JavaScript",
+        "Fractal Geometry"
+      ],
+      "outcomes": [
+        "Achieved seamless 60 FPS in-browser navigation across 18 orders of magnitude and 14 distinct morphological evolution phases.",
+        "Deployed globally to Fly.io edge infrastructure with automatic machine lifecycle sleep/wake management."
+      ],
+      "impact": [
+        "Demonstrates Mentat Commons' core philosophy of using interactive computational artifacts to make abstract complex systems and multi-scale dynamics intuitive.",
+        "Used in systems thinking workshops to illustrate how simple recursive rules generate rich macroscopic complexity and resilience."
+      ],
+      "reusable_stories": [
+        "Circumventing single-precision floating point limitations in deep-zoom shaders via spatial coordinate folding.",
+        "Zero-asset containerized architecture for high-performance interactive mathematical visualizations on edge infrastructure."
+      ],
+      "interview_questions_supported": [
+        "How do you optimize computationally intensive graphics and shader pipelines to run at 60 FPS across heterogeneous client hardware?",
+        "Describe a project where you translated abstract mathematical theory into an intuitive, high-performance interactive system."
+      ],
+      "screenshots": [
+        {
+          "url": "/images/morphogenesis/stage_1_recursion.png",
+          "caption": "Stage I: Exact Recursion — 2D Sierpinski Triangle tilting and raymarching into 3D folded Sierpinski Tetrahedron, Menger Sponge, and Mandelbulb canyons."
+        },
+        {
+          "url": "/images/morphogenesis/stage_2_aperiodic.png",
+          "caption": "Stage II: Aperiodic Monotile Order — Non-repeating 13-sided Einstein Hat aperiodic tiling cluster extruding into a 3D procedural skyline."
+        },
+        {
+          "url": "/images/morphogenesis/stage_3_natural.png",
+          "caption": "Stage III: Statistical Morphogenesis — Satellite bathymetric coastline charts, swash foam, dendritic neural trees, and bronchial alveolar diffusion structures."
+        }
+      ],
+      "links": [
+        {
+          "name": "Live WebGL Engine on Fly.io",
+          "url": "https://morphogenesis-fractal-engine.fly.dev/"
+        }
+      ],
+      "evidence": [
+        "Live containerized WebGL application running on Fly.io edge machines",
+        "Mathematical shader pipeline implementing 14 continuous scale-invariant morphogenesis phases"
+      ],
+      "axes": [
+        "axis-i",
+        "axis-iii"
+      ]
     }
   ],
   "skills": {
