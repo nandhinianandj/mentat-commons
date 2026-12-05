@@ -1,29 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
-import locales from '../../locales/en.json';
-import { Calendar, ChevronRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, AlertCircle, Terminal } from 'lucide-react';
+import { t } from '../../lib/i18n';
 
 export default function ContactPage() {
   const [state, setState] = useState({ name: '', email: '', message: '', status: null });
 
-  // Localization helper
-  const t = (key, defaultValue = '') => {
-    const keys = key.split('.');
-    let current = locales;
-    for (const k of keys) {
-      if (current && current[k] !== undefined) {
-        current = current[k];
-      } else {
-        return defaultValue || key;
-      }
-    }
-    return current;
-  };
-
   async function submit(e) {
     e.preventDefault();
-    setState({ ...state, status: 'sending' });
+    setState(prev => ({ ...prev, status: 'sending' }));
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -33,101 +19,116 @@ export default function ContactPage() {
       if (res.ok) {
         setState({ name: '', email: '', message: '', status: 'sent' });
       } else {
-        setState({ ...state, status: 'error' });
+        setState(prev => ({ ...prev, status: 'error' }));
       }
     } catch (err) {
       console.error("Error submitting contact form:", err);
-      setState({ ...state, status: 'error' });
+      setState(prev => ({ ...prev, status: 'error' }));
     }
   }
 
+  const diagnosticMailto = "mailto:nandhini@mentatcommons.com?subject=Mentat%20Commons%20Architecture%20Diagnostic%20Request&body=1.%20What%20is%20your%20current%20core%20LLM%2FML%20production%20stack%3F%0D%0A2.%20What%20is%20the%20primary%20operational%20symptom%20you%20are%20facing%20(e.g.%2C%20silent%20model%20decay%2C%20dataset%20leakage%2C%20vanity%20dashboard%20waste)%3F%0D%0A3.%20What%20is%20the%20current%20scale%20of%20your%20engineering%20team%20%2F%20active%20sprints%3F";
+
   return (
-    <div className="container max-w-2xl mx-auto space-y-8 py-4">
-      <div className="space-y-2 text-center md:text-left">
-        <h2 className="text-3xl font-extrabold text-slate-100 tracking-tight">
+    <div className="container max-w-2xl mx-auto space-y-12 py-0">
+      <header className="space-y-4">
+        <h1 className="text-2xl md:text-3xl font-extrabold text-slate-50 tracking-tight">
           {t('v2.contact.title')}
-        </h2>
-        <p className="text-slate-400 text-sm md:text-base leading-relaxed">
+        </h1>
+        <p className="text-slate-300 text-base leading-relaxed">
           {t('v2.contact.subtitle')}
         </p>
-      </div>
+      </header>
 
       {/* High-Intent Value-to-Inbox Diagnostic Trigger */}
-      <div className="diagnostic-trigger bg-gradient-to-br from-indigo-950/20 to-slate-950 border border-slate-900 rounded-xl p-6 space-y-4">
-        <div className="space-y-1.5 text-center md:text-left">
-          <h3 className="text-base font-bold text-slate-100 flex items-center justify-center md:justify-start gap-2">
-            Let&apos;s diagnose your system decay.
-          </h3>
-          <p className="text-xs md:text-sm text-slate-300 leading-relaxed max-w-xl">
-            I don&apos;t do blind discovery calls without system context. Click below to open an email, drop in your current architecture details, and I will personally reply with the two most critical leverage points to address first.
+      <section className="bg-slate-900/40 border border-indigo-900/50 rounded-2xl p-6 md:p-8 space-y-4">
+        <div className="space-y-2">
+          <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
+            <Terminal className="w-5 h-5 text-indigo-400 shrink-0" aria-hidden="true" />
+            <span>{t('ui.contact_page.diagnostic_title')}</span>
+          </h2>
+          <p className="text-sm text-slate-300 leading-relaxed max-w-xl">
+            {t('ui.contact_page.diagnostic_desc')}
           </p>
         </div>
-        <div>
-          <a 
-            href="mailto:nandhini@mentatcommons.com?subject=Mentat%20Commons%20Architecture%20Diagnostic%20Request&body=1.%20What%20is%20your%20current%20core%20LLM%2FML%20production%20stack%3F%0D%0A2.%20What%20is%20the%20primary%20operational%20symptom%20you%20are%20facing%20(e.g.%2C%20silent%20model%20decay%2C%20dataset%20leakage%2C%20vanity%20dashboard%20waste)%3F%0D%0A3.%20What%20is%20the%20current%20scale%20of%20your%20engineering%20team%20%2F%20active%20sprints%3F"
-            className="cta text-xs md:text-sm inline-flex items-center gap-1.5"
-          >
-            <strong>Initiate System Diagnostics →</strong>
+        <div className="pt-2">
+          <a href={diagnosticMailto} className="cta text-sm group">
+            <span>{t('ui.contact_page.diagnostic_cta')}</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
           </a>
         </div>
-      </div>
+      </section>
 
       {/* Structured Fallback Proposal Form */}
-      <div className="space-y-4">
-        <h3 className="font-bold text-slate-300 text-sm border-b border-slate-900 pb-2">
+      <section className="space-y-4">
+        <h2 className="font-semibold text-slate-200 text-base border-b border-slate-800 pb-3">
           {t('v2.contact.form_title')}
-        </h3>
-        <form onSubmit={submit} className="card space-y-4 bg-slate-950/20">
-          <div>
-            <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+        </h2>
+        <form onSubmit={submit} className="card space-y-6 bg-slate-900/25 p-6 md:p-8">
+          <div className="space-y-2">
+            <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
               {t('v2.contact.label_name')}
             </label>
-            <input 
-              required 
-              className="w-full p-2 border border-slate-900 bg-slate-950/40 rounded-lg text-slate-100 text-sm focus:border-indigo-500 focus:outline-none transition-colors" 
-              value={state.name} 
-              onChange={e => setState({ ...state, name: e.target.value })} 
+            <input
+              id="contact-name"
+              required
+              className="w-full px-4 py-3 border border-slate-800 bg-slate-950/70 rounded-lg text-slate-100 text-sm focus:border-indigo-500 focus:outline-none transition-colors"
+              value={state.name}
+              onChange={e => setState({ ...state, name: e.target.value })}
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+          <div className="space-y-2">
+            <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
               {t('v2.contact.label_email')}
             </label>
-            <input 
-              required 
+            <input
+              id="contact-email"
+              required
               type="email"
-              className="w-full p-2 border border-slate-900 bg-slate-950/40 rounded-lg text-slate-100 text-sm focus:border-indigo-500 focus:outline-none transition-colors" 
-              value={state.email} 
-              onChange={e => setState({ ...state, email: e.target.value })} 
+              className="w-full px-4 py-3 border border-slate-800 bg-slate-950/70 rounded-lg text-slate-100 text-sm focus:border-indigo-500 focus:outline-none transition-colors"
+              value={state.email}
+              onChange={e => setState({ ...state, email: e.target.value })}
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+          <div className="space-y-2">
+            <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
               {t('v2.contact.label_message')}
             </label>
-            <textarea 
-              required 
-              rows={5} 
-              className="w-full p-2 border border-slate-900 bg-slate-950/40 rounded-lg text-slate-100 text-sm focus:border-indigo-500 focus:outline-none transition-colors resize-none" 
-              value={state.message} 
-              onChange={e => setState({ ...state, message: e.target.value })} 
+            <textarea
+              id="contact-message"
+              required
+              rows={5}
+              className="w-full px-4 py-3 border border-slate-800 bg-slate-950/70 rounded-lg text-slate-100 text-sm focus:border-indigo-500 focus:outline-none transition-colors resize-none"
+              value={state.message}
+              onChange={e => setState({ ...state, message: e.target.value })}
             />
           </div>
 
-          <div className="flex items-center gap-4 pt-2">
-            <button type="submit" className="cta text-xs md:text-sm">
-              {t('v2.contact.btn_submit')}
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <button
+              type="submit"
+              disabled={state.status === 'sending'}
+              className="cta text-sm"
+            >
+              {state.status === 'sending' ? t('ui.contact_page.status_sending') : t('v2.contact.btn_submit')}
             </button>
-            {state.status && (
-              <span className="text-xs font-mono text-indigo-400 font-bold uppercase tracking-widest animate-pulse">
-                {state.status}
+            {state.status === 'sent' && (
+              <span role="status" className="inline-flex items-center gap-2 text-xs font-medium text-indigo-400">
+                <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{t('ui.contact_page.status_sent')}</span>
+              </span>
+            )}
+            {state.status === 'error' && (
+              <span role="alert" className="inline-flex items-center gap-2 text-xs font-medium text-slate-200 bg-slate-800 px-3 py-2 rounded-lg border border-slate-700">
+                <AlertCircle className="w-4 h-4 text-indigo-400 shrink-0" aria-hidden="true" />
+                <span>{t('ui.contact_page.status_error')}</span>
               </span>
             )}
           </div>
         </form>
-      </div>
+      </section>
     </div>
   );
 }

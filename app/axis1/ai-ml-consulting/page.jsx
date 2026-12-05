@@ -1,20 +1,28 @@
-export default function AiMlConsulting(){
-  return (
-    <div className="container">
-      <h2 className="text-2xl font-bold">AI/ML & Data Consulting — Bene Data Collective</h2>
-      <p className="mt-2">Architecture, strategy, and delivery for data-driven systems — built for startups, research organizations, NGOs, and policy teams.</p>
+import React from 'react';
 
-      <section className="mt-6 card">
-        <h3 className="font-semibold">Engagement models</h3>
-        <ul className="mt-2 list-disc pl-5">
+export default function AiMlConsulting() {
+  return (
+    <div className="container max-w-3xl mx-auto space-y-8 py-0">
+      <header className="space-y-4">
+        <h1 className="text-2xl md:text-3xl font-extrabold text-slate-50 tracking-tight">
+          AI/ML &amp; Data Consulting — Bene Data Collective
+        </h1>
+        <p className="text-base text-slate-300 leading-relaxed max-w-2xl">
+          Architecture, strategy, and delivery for data-driven systems — built for startups, research organizations, NGOs, and policy teams.
+        </p>
+      </header>
+
+      <section className="card bg-slate-900/25 border-slate-800/80 p-6 space-y-4">
+        <h2 className="text-lg font-bold text-slate-100">Engagement models</h2>
+        <ul className="list-disc pl-5 space-y-2 text-sm text-slate-300 leading-relaxed">
           <li>Delivery + Architecture (3–12 months): end-to-end systems, pipelines, governance.</li>
           <li>Diagnostic + Advisory (2–8 weeks): rapid maturity assessment and roadmap.</li>
         </ul>
       </section>
-      <section className="mt-4">
-        <a className="cta" href="/contact">Request Diagnostic →</a>
-      </section>
-    </div>
-  )
-}
 
+      <div>
+        <a className="cta text-sm" href="/contact">Request Diagnostic →</a>
+      </div>
+    </div>
+  );
+}

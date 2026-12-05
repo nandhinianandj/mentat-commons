@@ -1,27 +1,16 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { BookOpen, Info, ChevronDown, ChevronUp, Database, ExternalLink, ArrowLeft, ArrowRight, Eye } from 'lucide-react';
-import locales from '../../locales/en.json';
+import { BookOpen, Info, ChevronDown, ExternalLink, FileText, Briefcase } from 'lucide-react';
+import { t } from '../../lib/i18n';
 import ShieldText from '../../components/ShieldText';
+import EmptyState from '../../components/EmptyState';
+import { SkeletonAccordionList } from '../../components/Skeleton';
 
 export default function SpeculativeResearchPage() {
   const [ckbData, setCkbData] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [expandedChapterId, setExpandedChapterId] = useState(null);
-
-  // Localization helper
-  const t = (key, defaultValue = '') => {
-    const keys = key.split('.');
-    let current = locales;
-    for (const k of keys) {
-      if (current && current[k] !== undefined) {
-        current = current[k];
-      } else {
-        return defaultValue || key;
-      }
-    }
-    return current;
-  };
 
   useEffect(() => {
     async function loadData() {
@@ -30,8 +19,7 @@ export default function SpeculativeResearchPage() {
         if (res.ok) {
           const data = await res.json();
           setCkbData(data);
-          
-          // Parameter deep linking support
+
           if (typeof window !== 'undefined') {
             const params = new URLSearchParams(window.location.search);
             const node = params.get('node') || params.get('id');
@@ -42,6 +30,8 @@ export default function SpeculativeResearchPage() {
         }
       } catch (err) {
         console.error("Error loading CKB data in narrative page:", err);
+      } finally {
+        setLoading(false);
       }
     }
     loadData();
@@ -94,15 +84,15 @@ export default function SpeculativeResearchPage() {
   };
 
   const getMeweArticles = () => {
-    if (!ckbData) return [];
+    if (!ckbData || !ckbData.writing) return [];
     const list = [];
     Object.values(ckbData.writing).forEach(subList => {
       subList.forEach(item => {
         if (
-          item.id.includes('mewe') || 
-          item.id.includes('interlude') || 
-          item.id.includes('reminders') || 
-          item.id.includes('one-road') || 
+          item.id.includes('mewe') ||
+          item.id.includes('interlude') ||
+          item.id.includes('reminders') ||
+          item.id.includes('one-road') ||
           item.id.includes('what-not-to-do')
         ) {
           list.push(item);
@@ -133,149 +123,160 @@ export default function SpeculativeResearchPage() {
   };
 
   return (
-    <div className="container max-w-4xl mx-auto space-y-12">
-      
+    <div className="container max-w-4xl mx-auto space-y-12 py-0">
       {/* Intro Header */}
-      <section className="space-y-4 text-center md:text-left">
-        <h2 className="text-3xl font-extrabold text-slate-50 tracking-tight leading-tight">
+      <header className="space-y-4">
+        <h1 className="text-2xl md:text-3xl font-extrabold text-slate-50 tracking-tight leading-tight">
           {t('v2.narrative.title')}
-        </h2>
-        <p className="text-slate-400 text-base md:text-lg max-w-2xl leading-relaxed">
+        </h1>
+        <p className="text-slate-300 text-base max-w-2xl leading-relaxed">
           {t('v2.narrative.subtitle')}
         </p>
-      </section>
+      </header>
 
       {/* Speculative Research Philosophy Card */}
-      <section className="card bg-indigo-950/10 border-indigo-900/30 p-6 space-y-4">
-        <h3 className="text-sm font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-2">
-          <BookOpen className="w-5 h-5" />
-          Speculative Systems Research
-        </h3>
-        <ShieldText className="text-xs md:text-sm text-slate-300 leading-relaxed">
+      <section className="card bg-slate-900/40 border-indigo-900/40 p-6 md:p-8 space-y-4">
+        <h2 className="text-xs font-semibold text-indigo-400 uppercase tracking-wider flex items-center gap-2 font-mono">
+          <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>{t('ui.narrative.philosophy_heading')}</span>
+        </h2>
+        <ShieldText className="text-sm md:text-base text-slate-200 leading-relaxed max-w-prose">
           {t('v2.narrative.research_philosophy')}
         </ShieldText>
       </section>
 
       {/* AI Disclosure Card */}
-      <section className="card bg-slate-900/25 border-slate-850 p-6 space-y-3 flex items-start gap-4">
-        <div className="w-10 h-10 bg-indigo-950/60 text-indigo-400 rounded-lg flex items-center justify-center border border-indigo-900/60 flex-shrink-0">
-          <Info className="w-5 h-5" />
+      <section className="card bg-slate-900/25 border-slate-800/80 p-6 flex items-start gap-4">
+        <div className="w-10 h-10 bg-indigo-950/50 text-indigo-400 rounded-lg flex items-center justify-center border border-indigo-900/60 shrink-0">
+          <Info className="w-5 h-5" aria-hidden="true" />
         </div>
-        <div className="space-y-1.5">
-          <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+        <div className="space-y-2">
+          <h2 className="text-xs font-semibold text-slate-200 uppercase tracking-wider">
             {t('v2.narrative.disclosure_title')}
-          </h4>
-          <p className="text-xs text-slate-400 leading-relaxed">
+          </h2>
+          <p className="text-sm text-slate-400 leading-relaxed max-w-prose">
             {t('v2.narrative.disclosure_desc')}
           </p>
         </div>
       </section>
 
       {/* Chapters Accordion */}
-      <section className="space-y-4">
-        <h3 className="text-sm font-bold text-indigo-400 uppercase tracking-widest">
-          Thought Experiments & Chapters
-        </h3>
-        
-        {meweList.length === 0 ? (
-          <div className="text-center text-xs text-slate-500 py-10">No narrative chapters loaded.</div>
+      <section className="space-y-6">
+        <h2 className="text-lg font-bold text-slate-100 tracking-tight">
+          {t('ui.narrative.chapters_heading')}
+        </h2>
+
+        {loading ? (
+          <SkeletonAccordionList count={5} />
+        ) : meweList.length === 0 ? (
+          <EmptyState
+            icon={BookOpen}
+            title={t('ui.empty.narrative_title')}
+            description={t('ui.empty.narrative_desc')}
+            actionLabel={t('ui.empty.narrative_action')}
+            onAction={() => setExpandedChapterId(null)}
+          />
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-4">
             {meweList.map((chapter) => {
               const isExpanded = expandedChapterId === chapter.id;
               const question = questionExploringMap[chapter.id] || "Socio-political systems and coordination models.";
               const evidence = relatedEvidenceMap[chapter.id];
-              
+
               return (
-                <div 
-                  key={chapter.id} 
-                  className={`card transition-all duration-300 ${isExpanded ? 'border-indigo-900/50 bg-slate-900/40' : 'hover:border-slate-800 bg-slate-950/20'}`}
+                <article
+                  key={chapter.id}
+                  className={`card p-0 overflow-hidden transition-colors duration-200 ${
+                    isExpanded
+                      ? 'border-indigo-500/40 bg-slate-900/55'
+                      : 'hover:border-slate-700 bg-slate-900/25'
+                  }`}
                 >
                   {/* Collapsed Header */}
-                  <button 
+                  <button
+                    type="button"
                     onClick={() => toggleChapter(chapter.id)}
-                    className="w-full flex justify-between items-center text-left"
+                    aria-expanded={isExpanded}
+                    className="w-full p-6 flex justify-between items-center text-left cursor-pointer gap-4"
                   >
-                    <div className="space-y-1 pr-4">
-                      <span className="bg-indigo-950/40 text-indigo-400 border border-indigo-900/60 text-[9px] font-bold px-2 py-0.5 rounded uppercase font-mono tracking-wider">
-                        AI-Assisted Speculative Research
+                    <div className="space-y-2">
+                      <span className="inline-block bg-indigo-950/50 text-indigo-300 border border-indigo-900/60 text-xs font-semibold px-2.5 py-0.5 rounded-md uppercase font-mono tracking-wider">
+                        {t('ui.narrative.badge_ai')}
                       </span>
-                      <h4 className="text-base font-bold text-slate-100 mt-1.5 leading-snug">
+                      <h3 className="text-lg font-bold text-slate-100 leading-snug">
                         {chapter.title}
-                      </h4>
-                      <ShieldText className="text-xs text-slate-400 font-medium italic">
+                      </h3>
+                      <ShieldText className="text-sm text-slate-400 italic leading-relaxed">
                         {chapter.summary}
                       </ShieldText>
                     </div>
-                    {isExpanded ? (
-                      <ChevronUp className="w-5 h-5 text-indigo-400 flex-shrink-0" />
-                    ) : (
-                      <ChevronDown className="w-5 h-5 text-slate-500 flex-shrink-0" />
-                    )}
+                    <ChevronDown
+                      className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
+                        isExpanded ? 'rotate-180 text-indigo-400' : 'text-slate-400'
+                      }`}
+                      aria-hidden="true"
+                    />
                   </button>
 
                   {/* Expanded Body */}
                   {isExpanded && (
-                    <div className="mt-6 pt-6 border-t border-slate-850 space-y-6 animate-fadeIn">
-                      
+                    <div className="px-6 pb-6 pt-6 border-t border-slate-800/80 space-y-6 animate-fadeIn">
                       {/* What Question is it Exploring? */}
-                      <div className="bg-slate-950/50 p-3 rounded-lg border border-slate-850 flex items-start gap-2.5">
-                        <span className="text-[10px] bg-indigo-900/40 text-indigo-300 font-bold px-2 py-0.5 rounded uppercase tracking-wider mt-0.5">
-                          Inquiry
+                      <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800 flex items-start gap-3">
+                        <span className="text-xs bg-indigo-950/60 text-indigo-300 border border-indigo-900/60 font-semibold px-2.5 py-0.5 rounded-md uppercase tracking-wider shrink-0">
+                          {t('ui.narrative.inquiry_badge')}
                         </span>
-                        <div className="text-xs text-slate-300">
-                          <strong className="text-slate-400 font-mono">Enduring Question:</strong>{" "}
+                        <div className="text-sm text-slate-300 leading-relaxed">
+                          <strong className="text-slate-200 font-mono">{t('ui.narrative.question_prefix')}</strong>{" "}
                           <span className="italic font-medium text-indigo-300">{question}</span>
                         </div>
                       </div>
 
                       {/* Full Story Content - Protected via Private ShieldFont */}
-                      <ShieldText as="div" className="prose prose-invert prose-xs text-slate-300 leading-relaxed font-sans whitespace-pre-wrap max-w-none text-xs md:text-sm pl-2">
+                      <ShieldText as="div" className="text-slate-200 leading-relaxed font-sans whitespace-pre-wrap max-w-prose text-base">
                         {chapter.content}
                       </ShieldText>
 
                       {/* Related Evidence Footer */}
                       {evidence && (
-                        <div className="pt-6 border-t border-slate-850 space-y-4">
-                          <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">
-                            Interconnected Systems Evidence
+                        <div className="pt-6 border-t border-slate-800/80 space-y-4">
+                          <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider block">
+                            {t('ui.narrative.evidence_heading')}
                           </span>
-                          <div className="flex flex-wrap gap-3 text-xxs">
-                            {/* Related Projects */}
+                          <div className="flex flex-wrap gap-2 text-xs">
                             {evidence.projects.map(pId => (
-                              <a 
+                              <a
                                 key={pId}
                                 href={`/portfolio?id=${pId}`}
-                                className="flex items-center gap-1 bg-slate-950 hover:bg-indigo-950/30 text-indigo-400 hover:text-indigo-300 border border-slate-850 hover:border-indigo-900/60 px-2.5 py-1.5 rounded-lg transition-all"
+                                className="inline-flex items-center gap-2 bg-slate-950/70 hover:bg-indigo-950/40 text-indigo-400 hover:text-indigo-300 border border-slate-800 hover:border-indigo-500/50 px-3 py-2 rounded-lg font-medium transition-colors"
                               >
-                                <span>Project: {getProjectTitle(pId)}</span>
-                                <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+                                <Briefcase className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                <span>{t('ui.narrative.project_prefix')} {getProjectTitle(pId)}</span>
+                                <ExternalLink className="w-3 h-3 opacity-70 shrink-0" aria-hidden="true" />
                               </a>
                             ))}
-                            {/* Related Articles */}
                             {evidence.articles.map(aId => (
-                              <a 
+                              <a
                                 key={aId}
                                 href={`/career?node=${aId}`}
-                                className="flex items-center gap-1 bg-slate-950 hover:bg-emerald-950/20 text-emerald-400 hover:text-emerald-300 border border-slate-850 hover:border-emerald-900/60 px-2.5 py-1.5 rounded-lg transition-all"
+                                className="inline-flex items-center gap-2 bg-slate-950/70 hover:bg-slate-800/80 text-slate-200 hover:text-white border border-slate-800 hover:border-indigo-500/40 px-3 py-2 rounded-lg font-medium transition-colors"
                               >
-                                <span>Article: {getArticleTitle(aId)}</span>
-                                <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+                                <FileText className="w-3.5 h-3.5 text-indigo-400 shrink-0" aria-hidden="true" />
+                                <span>{t('ui.narrative.article_prefix')} {getArticleTitle(aId)}</span>
+                                <ExternalLink className="w-3 h-3 text-slate-400 shrink-0" aria-hidden="true" />
                               </a>
                             ))}
                           </div>
                         </div>
                       )}
-
                     </div>
                   )}
-                </div>
+                </article>
               );
             })}
           </div>
         )}
       </section>
-
     </div>
   );
 }

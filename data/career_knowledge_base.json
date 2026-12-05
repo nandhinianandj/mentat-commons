@@ -203,6 +203,10 @@
       ],
       "screenshots": [
         {
+          "url": "/images/axelrod/landing.png",
+          "caption": "Axelrod's Razor Trust Game: 39 bots across 12 asymmetric market rounds — choose Honor, Exploit, or Decline."
+        },
+        {
           "url": "/images/axelrod-tournament-placeholder.png",
           "caption": "Spatial Grid Tournament: Iterated Prisoner's Dilemma simulation showing Tit-for-Tat clustering (green) overcoming pure Defectors (red)."
         },
@@ -217,13 +221,13 @@
       ],
       "links": [
         {
-          "name": "Live Simulation sandbox",
-          "url": "https://axelrodsrazor.duckdns.org/"
+          "name": "Play Axelrod's Razor (Cloudflare Pages)",
+          "url": "https://axelrod-razor.pages.dev/"
         }
       ],
       "evidence": [
         "Git repository containing Rust core and WebAssembly bindings (private/placeholder)",
-        "Interactive simulation client hosted on DuckDNS",
+        "Interactive simulation client hosted on Cloudflare Pages (axelrod-razor.pages.dev)",
         "Workshop slide deck: cooperation dynamics in organizational silos"
       ],
       "axes": [
